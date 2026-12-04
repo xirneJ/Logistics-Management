@@ -1,0 +1,51 @@
+# ---------- Frontend build/output ----------
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+*.local
+.DS_Store
+
+# ---------- Backend build/output ----------
+backend/target/
+backend/logs/
+backend/src/main/resources/static/
+
+# ---------- Deployment secrets and generated state ----------
+.env
+.env.*
+!.env.development
+!.env.lan
+!.env.production
+!.env.example
+deploy/.env
+deploy/logs/
+deploy/tools/cloudflared.exe
+deploy/当前公网地址.txt
+deploy/褰撳墠鍏綉鍦板潃.txt
+mysql-data/
+
+# ---------- Database backups ----------
+database/*.bak
+database/*.sql.bak
+*.sql.bak
+
+# ---------- Logs and test artifacts ----------
+*.log
+logs/
+.analysis/
+.playwright-cli/
+vite.log
+dlg.txt
+step2.txt
+step2b.txt
+
+# ---------- Local-only helper scripts ----------
+startup-check.ps1
+startup-server.vbs
+
+# ---------- IDE / OS ----------
+.idea/
+.vscode/
+Thumbs.db

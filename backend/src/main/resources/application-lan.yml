@@ -1,0 +1,15 @@
+# 局域网部署：一台主机运行前端 + 后端 + MySQL，其他电脑通过局域网 IP 访问
+server:
+  port: 8080
+  address: 0.0.0.0
+
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:logistics_platform}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USER:logistics}
+    password: ${DB_PASSWORD:}
+
+logistics:
+  simulate:
+    enabled: true
+    interval-seconds: 120

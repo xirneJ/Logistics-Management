@@ -1,0 +1,47 @@
+# ---------- 前端 ----------
+node_modules
+dist
+dist-ssr
+coverage
+*.local
+.vite
+
+# ---------- 后端 ----------
+backend/target
+backend/.mvn
+backend/logs
+backend/*.log
+backend/src/main/resources/static
+
+# ---------- 工程与工具 ----------
+.git
+.gitignore
+.analysis
+.playwright-cli
+.idea
+.vscode
+*.log
+logs
+deploy/tools/cloudflared.exe
+
+# ---------- 环境文件（禁止打进镜像） ----------
+.env
+.env.*
+!.env.example
+deploy/.env
+
+# ---------- 数据库/备份数据 ----------
+mysql-data
+*.sql.bak
+database/*.bak
+
+# ---------- 文档与临时文件 ----------
+docs
+*.md
+!README.md
+README.md
+deploy/当前公网地址.txt
+deploy/褰撳墠鍏綉鍦板潃.txt
+dlg.txt
+step2.txt
+step2b.txt

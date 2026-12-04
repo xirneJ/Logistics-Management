@@ -1,0 +1,39 @@
+# ---------- build stage ----------
+FROM maven:3.9-eclipse-temurin-17 AS build
+WORKDIR /build
+
+# 先解析依赖，命中缓存
+COPY backend/pom.xml ./
+RUN mvn -B -q dependency:go-offline
+
+# 只拷贝源码，不依赖宿主机 target
+COPY backend/src ./src
+RUN mvn -B -q -DskipTests clean package \
+    && test -f target/logistics-backend-1.0.0.jar
+
+# ---------- runtime stage ----------
+FROM eclipse-temurin:17-jre
+
+# healthcheck 需要 curl；时区与中文环境
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl tzdata \
+    && rm -rf /var/lib/apt/lists/* \
+    && ln -snf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime \
+    && echo "Asia/Shanghai" > /etc/timezone
+
+WORKDIR /app
+COPY --from=build /build/target/logistics-backend-1.0.0.jar /app/app.jar
+RUN mkdir -p /app/logs
+
+ENV TZ=Asia/Shanghai \
+    SPRING_PROFILES_ACTIVE=prod \
+    SERVER_PORT=8080 \
+    LOG_FILE=/app/logs/backend.log
+
+EXPOSE 8080
+
+# 应用自身健康（数据库异常时返回 503，容器标记 unhealthy）
+HEALTHCHECK --interval=20s --timeout=5s --start-period=40s --retries=5 \
+    CMD curl -fsS http://127.0.0.1:8080/api/v1/health || exit 1
+
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-Dfile.encoding=UTF-8", "-jar", "/app/app.jar"]
